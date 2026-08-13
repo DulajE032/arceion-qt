@@ -79,10 +79,10 @@ class ScrollableCard(QFrame):
 
         self.mainLayout.addWidget(self.scrollArea)
 
-        self.setScrollAreaStyleSheet(Card.defaultScrollArea)
+        self.setScrollAreaStyleSheet(Card.defaultScrollArea.qss)
         self.setStyleSheet(Card.defaultScrollAreaFrame.qss)
 
-    def onScrollAreaResized(self, state):
+    def onScrollAreaResized(self, state:bool)->None:
         """
         Handles the resizing event of the scroll area and updates layout margins
         and scrollbar visibility accordingly.
@@ -92,10 +92,10 @@ class ScrollableCard(QFrame):
                 True if resized, False otherwise.
         """
 
-        if state:
-            self.layout.setContentsMargins(Margin(0, 0, UI.dp(24), 0))
+        if state == True:
+            self.setScrollAreaStyleSheet("border: 1px solid red;")
         else:
-            self.layout.setContentsMargins(Margin(0))
+            self.setScrollAreaStyleSheet("border: none;")
         self.scrollBarVisibilityChanged.emit(state)
 
     def setScrollAreaStyleSheet(self, styleSheet):
